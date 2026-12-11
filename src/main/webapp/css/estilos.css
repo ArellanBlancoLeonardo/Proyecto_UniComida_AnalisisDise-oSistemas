@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap");
+
+:root {
+  --bg: #f2f6f1;
+  --surface: #ffffff;
+  --text: #17251f;
+  --muted: #53645b;
+  --primary: #174a37;
+  --accent: #f4b82e;
+  --red: #b93227;
+  --border: #d5dfd6;
+  --side: max(20px, calc((100% - 1040px) / 2));
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Figtree, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px var(--side);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* franja tipo mantel */
+header + div {
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 28px, var(--red) 28px 56px);
+}
+
+/* el aviso se mantiene para lectores de pantalla, pero no se ve */
+#estadoAccesibilidad {
+  overflow: hidden;
+  color: transparent;
+  font-size: 1px;
+}
+
+header h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px var(--side);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+nav a {
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a:hover { background: #e3eee6; }
+
+main { padding: 28px var(--side) 56px; }
+
+main h2 { font-size: 28px; margin-bottom: 18px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--accent);
+  border-radius: 14px;
+}
+
+.card h3 { font-size: 22px; }
+.card p { margin: 0; color: var(--muted); }
+.card p strong { color: var(--text); }
+.card h3 + p strong { font-size: 24px; color: var(--red); }
+.card button { width: 100%; margin-top: auto; }
+
+main > form, main > .card { max-width: 480px; }
+
+label { display: block; font-weight: 600; margin: 8px 0 4px; }
+
+input, select {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #9fb0a5;
+  border-radius: 8px;
+}
+
+.card form { width: 100%; }
+.card form button { margin-top: 14px; }
+
+button, .btn {
+  padding: 12px 18px;
+  font: 700 16px Figtree, "Segoe UI", sans-serif;
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(1.15); }
+
+header button { background: var(--accent); color: var(--text); }
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #e8860c;
+  outline-offset: 2px;
+}
+
+.error, .aviso {
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border-left: 6px solid;
+}
+
+.error { background: #fdecea; color: #7f1d1d; border-color: var(--red); }
+.aviso { background: #e4f4e7; color: #14532d; border-color: #2e8b57; }
+
+body.modo-accesible { background: #000; color: #fff; font-size: 20px; }
+
+body.modo-accesible nav,
+body.modo-accesible .card,
+body.modo-accesible input,
+body.modo-accesible select {
+  background: #000;
+  color: #fff;
+  border-color: #fff;
+}
+
+body.modo-accesible .card p,
+body.modo-accesible .card p strong { color: #fff; }
+
+body.modo-accesible nav a { color: #fde047; }
+body.modo-accesible nav a:hover { background: #222; }
+
+body.modo-accesible button {
+  background: #fde047;
+  color: #000;
+  font-size: 20px;
+}
